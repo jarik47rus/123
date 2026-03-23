@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SWILL WAY | Instructor Applications</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Анимированный фон -->
+    <div class="animated-bg">
+        <div class="gradient-sphere"></div>
+        <div class="gradient-sphere second"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header с неоновым эффектом -->
+        <header class="cyber-header">
+            <div class="logo-container">
+                <div class="logo-glow"></div>
+                <i class="fas fa-dragon logo-icon"></i>
+                <div class="logo-text">
+                    <span class="swill">SWILL</span>
+                    <span class="way">WAY</span>
+                </div>
+                <div class="badge-cyber">ELITE INSTRUCTOR PROGRAM</div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-cyber">
+                    <i class="fas fa-users"></i>
+                    <span id="totalApplicants">0</span>
+                    <small>кандидатов</small>
+                </div>
+                <div class="stat-cyber">
+                    <i class="fas fa-chalkboard-user"></i>
+                    <span>24/7</span>
+                    <small>набор</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-cyber">
+            <h1 class="glitch-text" data-text="СТАНЬ ИНСТРУКТОРОМ">СТАНЬ ИНСТРУКТОРОМ</h1>
+            <p class="hero-description">Присоединяйся к элитному составу наставников SWILL WAY. Обучай, развивай сообщество и получай эксклюзивные привилегии</p>
+            <div class="hero-tags">
+                <span><i class="fas fa-trophy"></i> Премиум статус</span>
+                <span><i class="fas fa-gem"></i> Эксклюзивные бонусы</span>
+                <span><i class="fas fa-rocket"></i> Карьерный рост</span>
+            </div>
+        </section>
+
+        <!-- Основной контент -->
+        <div class="main-layout">
+            <!-- Форма заявки - динамическая -->
+            <div class="form-wrapper card-neon">
+                <div class="card-header">
+                    <i class="fas fa-pen-fancy"></i>
+                    <h2>Оформить заявку</h2>
+                    <div class="neon-line"></div>
+                </div>
+                
+                <form id="instructorForm" class="dynamic-form">
+                    <div class="input-field floating">
+                        <i class="fas fa-user-ninja"></i>
+                        <input type="text" id="characterName" required autocomplete="off">
+                        <label>Имя персонажа в игре</label>
+                        <div class="field-border"></div>
+                    </div>
+
+                    <div class="input-field floating">
+                        <i class="fas fa-calendar-alt"></i>
+                        <input type="number" id="age" required min="14" max="99">
+                        <label>Сколько лет</label>
+                        <div class="field-border"></div>
+                    </div>
+
+                    <div class="input-field floating">
+                        <i class="fas fa-briefcase"></i>
+                        <input type="text" id="position" autocomplete="off">
+                        <label>Должность (в гильдии/клане)</label>
+                        <div class="field-border"></div>
+                    </div>
+
+                    <div class="input-field floating">
+                        <i class="fas fa-dice-d6"></i>
+                        <input type="text" id="occ" autocomplete="off">
+                        <label>OCC (класс/специализация)</label>
+                        <div class="field-border"></div>
+                    </div>
+
+                    <div class="input-field floating">
+                        <i class="fab fa-discord"></i>
+                        <input type="text" id="discordRank" autocomplete="off">
+                        <label>Должность в Discord</label>
+                        <div class="field-border"></div>
+                    </div>
+
+                    <div class="input-field floating">
+                        <i class="fab fa-discord"></i>
+                        <input type="text" id="discordName" required autocomplete="off">
+                        <label>Имя в Discord (юз в дс)</label>
+                        <div class="field-border"></div>
+                    </div>
+
+                    <div class="textarea-field">
+                        <i class="fas fa-graduation-cap"></i>
+                        <textarea id="teachingExperience" rows="4" required></textarea>
+                        <label>Опыт обучения новичков</label>
+                        <div class="field-border"></div>
+                    </div>
+
+                    <button type="submit" class="submit-cyber">
+                        <span>ОТПРАВИТЬ ЗАЯВКУ</span>
+                        <i class="fas fa-arrow-right"></i>
+                        <div class="button-glow"></div>
+                    </button>
+                </form>
+
+                <div id="formNotification" class="notification-toast"></div>
+            </div>
+
+            <!-- Список заявок - динамический -->
+            <div class="applications-wrapper card-neon">
+                <div class="card-header">
+                    <i class="fas fa-list-ul"></i>
+                    <h2>Активные заявки</h2>
+                    <div class="neon-line"></div>
+                    <button id="clearAllBtn" class="clear-cyber">
+                        <i class="fas fa-trash-alt"></i>
+                        <span>Очистить всё</span>
+                    </button>
+                </div>
+
+                <div class="applications-grid" id="applicationsGrid">
+                    <div class="empty-state-cyber">
+                        <i class="fas fa-inbox"></i>
+                        <h3>Нет активных заявок</h3>
+                        <p>Заполните форму слева, чтобы добавить кандидата</p>
+                    </div>
+                </div>
+
+                <div class="pulse-indicator">
+                    <div class="pulse-dot"></div>
+                    <span>Live обновление</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="cyber-footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-skull"></i>
+                    <span>SWILL WAY INSTRUCTOR HUB</span>
+                </div>
+                <div class="footer-stats">
+                    <i class="fas fa-database"></i>
+                    <span>Данные сохраняются локально | v2.0</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
